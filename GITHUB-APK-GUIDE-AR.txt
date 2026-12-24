@@ -1,0 +1,10 @@
+طريقة استخراج APK من GitHub:
+
+1) ارفع محتويات مجلد rollx إلى مستودع GitHub جديد، واجعل اسم الفرع main.
+2) تأكد أن مجلد .github/workflows/build-apk.yml موجود في جذر المستودع بهذا المسار.
+3) افتح تبويب Actions في المستودع.
+4) افتح Build ROLLX APK وانتظر انتهاء التشغيل بنجاح (علامة خضراء).
+5) افتح عملية التشغيل نفسها، وانزل إلى Artifacts.
+6) نزّل ROLLX-Android-APK.zip وفك ضغطه؛ ستجد app-release.apk بداخله.
+
+ملاحظة: هذا مشروع Flutter، وليس ملف APK جاهزًا. GitHub Actions سيبني APK تلقائيًا.
