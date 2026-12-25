@@ -1,34 +1,25 @@
-
 name: Build ROLLX APK
-
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
-
-permissions:
-  contents: read
-
+  workflow_dispatch:
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract project
-        run: unzip -o ROLLX-Source-Only.zip -d .
-
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
+      - run: unzip -o ROLLX-Source-Only.zip -d .
+      - run: flutter pub get
       - name: Build APK
+        env:
+          ORG_GRADLE_PROJECT_rollxDebugSigning: 'true'
         run: flutter build apk --debug
-
       - uses: actions/upload-artifact@v4
         with:
           name: ROLLX-APK
